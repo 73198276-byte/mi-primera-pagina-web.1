@@ -5,96 +5,206 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dev Portafolio | ORIHUELA JOSUE</title>
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Krub:wght@400;700;900&display=swap" rel="stylesheet">
 
     <style>
-        /* NOMBRE EN BLANCO */
-        .header__titulo {
-            color: #FFFFFF;
+        body {
+            background: #0f1b33;
+            color: #ffffff;
+            transition: all 0.4s ease;
         }
 
-        .header__titulo span {
-            color: #FFFFFF;
-        }
+        .header__titulo { color: #FFFFFF; }
+        .header__titulo span { color: #FFFFFF; }
 
-        /* SERVICIOS EN BLANCO */
         .banner-principal h2 {
             color: #FFFFFF;
             text-shadow: 0 0 10px rgba(255,255,255,0.5);
         }
 
-        .banner-principal h2 span {
-            color: #FFFFFF;
+        .banner-principal h2 span { color: #FFFFFF; }
+
+        .ubicacion-actual { color: #FFFFFF; }
+        .ubicacion-actual p { color: #FFFFFF; }
+
+        /* 🌙 MODO CLARO */
+        .light-mode {
+            background: #ffffff;
+            color: #000000;
         }
 
-        /* UBICACIÓN EN BLANCO */
-        .ubicacion-actual {
-            color: #FFFFFF;
+        .light-mode .card-servicio {
+            background: #f0f0f0;
+            color: #000;
         }
 
-        .ubicacion-actual p {
-            color: #FFFFFF;
+        /* BOTÓN TOP */
+        #btnTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            z-index: 1000;
+            transition: 0.3s;
         }
+
+        #btnTop:hover {
+            background: #0056b3;
+            transform: scale(1.1);
+        }
+
+        /* 🔄 ROTAR */
+        .rotar {
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.6s ease;
+        }
+
+        /* 🌙 BOTÓN TEMA */
+        #btn-theme {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #222;
+            color: white;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        #btn-theme:hover {
+            transform: scale(1.1);
+        }
+
+        /* TARJETAS */
+        .card-servicio {
+            background: #1a1a1a;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
     </style>
-
 </head>
+
 <body>
 
-    <header>
-        <h1 class="header__titulo">JOSUE <span> ORIHUELA LUIS </span></h1>
-    </header>
+<!-- 🌙 BOTÓN MODO -->
+<button id="btn-theme">🌙</button>
 
-    <div class="barra-navegacion">
-        <nav class="enlaces contenedor">
-            <a href="index.html">Inicio</a>
-            <a href="sobre-mi.html">Sobre Mí</a>
-            <a href="clientes.html">Clientes</a>
-            <a href="contactos.html">Contacto</a>
-        </nav>
-    </div>
+<header>
+    <h1 class="header__titulo">JOSUE <span> ORIHUELA LUIS </span></h1>
+</header>
 
-    <section class="banner-principal">
-        <div class="banner__opacidad">
+<div class="barra-navegacion">
+    <nav class="enlaces contenedor">
+        <a href="index.html">Inicio</a>
+        <a href="sobre-mi.html">Sobre Mí</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="contactos.html">Contacto</a>
+    </nav>
+</div>
 
-            <h2>SERVICIOS <span>DESARROLLADOR</span></h2>
+<section class="banner-principal">
+    <div class="banner__opacidad">
 
-            <div class="ubicacion-actual">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <p>Yanacancha, PASCO // 2026</p>
-            </div>
+        <h2>SERVICIOS <span>DESARROLLADOR</span></h2>
 
-            <a class="btn-accion" href="contactos.html">> CONTACTO</a>
-
-        </div> 
-    </section>
-
-    <main class="contenedor seccion-blanca">
-        <h2>SERVICIOS ESPECIALIZADOS</h2>
-
-        <div class="servicios-grid">
-            <article class="card-servicio">
-                <h3>FRONTEND DESIGN</h3>
-                <p>Interfaces gráficas de alta fidelidad con UX optimizada.</p>
-            </article>
-
-            <article class="card-servicio">
-                <h3>BACKEND DEV</h3>
-                <p>Arquitectura de software robusta y bases de datos.</p>
-            </article>
-
-            <article class="card-servicio">
-                <h3>E-COMMERCE</h3>
-                <p>Despliegue de tiendas con integración de pagos.</p>
-            </article>
+        <div class="ubicacion-actual">
+            <p>Yanacancha, PASCO // 2026</p>
         </div>
-    </main>
 
-    <footer class="pie-pagina">
-        <p>DERECHOS RESERVADOS // ORIHUELA LUIS JOSUE // 2026</p>
-    </footer>
+        <a class="btn-accion" href="contactos.html">> CONTACTO</a>
+
+    </div> 
+</section>
+
+<main class="contenedor seccion-blanca">
+    <h2>SERVICIOS ESPECIALIZADOS</h2>
+
+    <div class="servicios-grid">
+        
+        <article class="card-servicio rotar">
+            <h3>FRONTEND DESIGN</h3>
+            <p>Interfaces gráficas de alta fidelidad con UX optimizada.</p>
+        </article>
+
+        <article class="card-servicio rotar">
+            <h3>BACKEND DEV</h3>
+            <p>Arquitectura de software robusta y bases de datos.</p>
+        </article>
+
+        <article class="card-servicio rotar">
+            <h3>E-COMMERCE</h3>
+            <p>Despliegue de tiendas con integración de pagos.</p>
+        </article>
+
+    </div>
+</main>
+
+<footer class="pie-pagina">
+    <p>DERECHOS RESERVADOS // ORIHUELA LUIS JOSUE // 2026</p>
+</footer>
+
+<button id="btnTop">⬆</button>
+
+<!-- 🔥 SCRIPT COMPLETO -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // BOTÓN SUBIR
+    const btnTop = document.getElementById("btnTop");
+
+    window.addEventListener("scroll", () => {
+        btnTop.style.display = window.scrollY > 200 ? "block" : "none";
+    });
+
+    btnTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // 🔄 ROTAR
+    const elementos = document.querySelectorAll(".rotar");
+
+    elementos.forEach(el => {
+        el.addEventListener("click", () => {
+
+            el.style.transition = "none";
+            el.style.transform = "rotate(0deg)";
+
+            el.offsetHeight;
+
+            el.style.transition = "transform 0.6s ease";
+            el.style.transform = "rotate(360deg)";
+        });
+    });
+
+    // 🌙 MODO CLARO / OSCURO
+    const btnTheme = document.getElementById("btn-theme");
+
+    btnTheme.addEventListener("click", () => {
+
+        document.body.classList.toggle("light-mode");
+
+        if (document.body.classList.contains("light-mode")) {
+            btnTheme.textContent = "☀️";
+        } else {
+            btnTheme.textContent = "🌙";
+        }
+
+    });
+
+});
+</script>
 
 </body>
 </html>

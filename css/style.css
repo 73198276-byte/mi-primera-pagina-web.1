@@ -379,3 +379,33 @@ body {
     font-size: 1.4rem;
     opacity: 0.9;
 }
+
+#btnTop {
+    position: fixed;        /* lo fija en pantalla */
+    bottom: 20px;           /* distancia desde abajo */
+    right: 20px;            /* esquina derecha */
+    
+    background: #007BFF;    /* color azul */
+    color: white;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 50%;     /* forma circular */
+    font-size: 18px;
+    cursor: pointer;
+
+    display: none;          /* oculto al inicio */
+    z-index: 1000;
+
+    transition: all 0.3s ease;
+}
+
+/* efecto al pasar el mouse */
+#btnTop:hover {
+    background: #0056b3;
+    transform: scale(1.1);
+}
+
+.rotar {
+    cursor: pointer;
+    display: inline-block;
+}
